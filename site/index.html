@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comic MD · Write a comic script in Markdown and get lettered pages with panels and balloons.</title>
+<meta name="description" content="Write a comic script in Markdown and get lettered pages with panels and balloons. An open-source agent skill and zero-dependency Node CLI with five themes.">
+<link rel="canonical" href="https://isatimur.github.io/comic-md/">
+<meta name="theme-color" content="#ffd62e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Comic MD">
+<meta property="og:description" content="Write a comic script in Markdown and get lettered pages with panels and balloons.">
+<meta property="og:url" content="https://isatimur.github.io/comic-md/">
+<meta property="og:image" content="https://isatimur.github.io/comic-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Comic MD: a lettered sci-fi comic page with speech balloons, next to the words Write a comic script in Markdown.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bowlby+One&amp;family=Special+Elite&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="comic-md home"><span class="wm-balloon" aria-hidden="true"></span>comic-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/comic-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="tag">Open-source agent skill</p>
+        <h1>Write a comic script in Markdown and get lettered pages with panels and balloons.</h1>
+        <p class="lede">Describe each panel in plain lines. Comic MD draws the page, sets the balloons with tails that point at the speaker, and keeps every word inside its panel.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="examples/signal-lost-goldenage.html">Open a sample page</a>
+        </div>
+        <p class="one-liner"><code>npx github:isatimur/comic-md render story.md</code></p>
+      </div>
+      <div class="hero-art">
+        <a class="sheet sheet-a" href="examples/safe-crossing-cartoon.html"><img src="shots/ex-safe-crossing.jpg" width="1191" height="1684" alt="A school safety comic page in the bold cartoon theme: two kids and a robot at a zebra crossing, with captions and speech balloons"></a>
+        <a class="sheet sheet-b" href="examples/signal-lost-goldenage.html"><img src="shots/theme-goldenage.jpg" width="1191" height="1684" alt="A one-page science fiction comic in the golden age theme: halftone dots, a red planet, a robot and an alien in speech balloons"></a>
+        <a class="sheet sheet-c" href="examples/office-cat-noir.html"><img src="shots/ex-office-cat.jpg" width="1684" height="1191" alt="A four-panel noir strip about an office cat who stole a stapler, in black and white with one red accent"></a>
+        <span class="burst" aria-hidden="true">5 themes</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="pitch" aria-label="In one sentence">
+    <div class="wrap">
+      <p class="pitch-text">You write the story. The engine does the lettering.</p>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title"><span class="cap">How it works</span></h2>
+      <div class="how-grid">
+        <div class="script-box">
+          <p class="script-label">story.md</p>
+<pre class="script"><code>## Strip 1
+
+### Panel 2
+Scene: office (night)
+Dana (left): Has anyone seen my stapler?
+Biscuit (right, thought): It was a good stapler.
+
+### Panel 4
+Scene: office (night)
+Dana (left): Biscuit. Why is there a stapler in your bed?
+Biscuit (right, shout): MEOW.
+SFX: KA-CHUNK</code></pre>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Write the script</h3>
+            <p>Pages, panels, captions, dialogue, sound effects. Add a size tag such as <code>[wide]</code> or <code>[tall]</code>, or a scene such as <code>office</code>.</p>
+          </li>
+          <li>
+            <h3>Pick a look</h3>
+            <p>The agent previews your first page in the themes side by side. You choose one. Manga can read right to left.</p>
+          </li>
+          <li>
+            <h3>Print or hand it on</h3>
+            <p>Get one HTML file that prints page by page. Export a lettering script for a human artist, or save a PDF.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" class="band" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title"><span class="cap">Five themes</span></h2>
+      <p class="section-lede">One script, five looks. Every image here is real output from the engine. Open one to see the page itself.</p>
+      <div class="themes">
+        <figure>
+          <a href="examples/signal-lost-goldenage.html"><img src="shots/theme-goldenage.jpg" width="1191" height="1684" loading="lazy" alt="Golden age theme: newsprint paper, halftone dots, thick black frames and hand-lettered capitals"></a>
+          <figcaption><b>goldenage</b> Newsstand comic: halftone dots and hand-lettered capitals.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/signal-lost-manga.html"><img src="shots/theme-manga.jpg" width="1191" height="1684" loading="lazy" alt="Manga theme: black ink and screentone, speed lines, thin frames and round gothic lettering"></a>
+          <figcaption><b>manga</b> Ink and screentone, speed lines. Reads right to left on request.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/signal-lost-pastel.html"><img src="shots/theme-pastel.jpg" width="1191" height="1684" loading="lazy" alt="Indie webcomic theme: soft pastel colours, rounded panels and friendly handwriting"></a>
+          <figcaption><b>pastel</b> Indie webcomic: soft colour, rounded panels, handwriting.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/signal-lost-noir.html"><img src="shots/theme-noir.jpg" width="1191" height="1684" loading="lazy" alt="Noir theme: a black page, white frames, heavy shadow and one red accent"></a>
+          <figcaption><b>noir</b> Black page, white frames, one red accent, typewriter narration.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/signal-lost-cartoon.html"><img src="shots/theme-cartoon.jpg" width="1191" height="1684" loading="lazy" alt="Kids' cartoon theme: bright primary colours, fat outlines and hard shadows"></a>
+          <figcaption><b>cartoon</b> Kids' bold cartoon: primaries, fat outlines, big round type.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="craft-title">
+    <div class="wrap">
+      <h2 id="craft-title"><span class="cap">Made for comics</span></h2>
+      <ul class="facts">
+        <li><b>Words stay in their panel.</b> Every balloon, tail, caption and sound effect is placed inside a safe margin. A print check measures them in a real browser.</li>
+        <li><b>Tails find the speaker.</b> Speech, thought, shout and whisper balloons each have their own shape. Off-panel voices point at the edge.</li>
+        <li><b>Panels are never empty.</b> No picture yet? Each panel gets a flat-colour scene and character silhouettes. Add your own art with one line.</li>
+        <li><b>Grids and strips.</b> One to six panels per page, with wide, tall and big spans. Or a four-panel strip.</li>
+        <li><b>Reads both ways.</b> Left to right, or right to left for manga. Arabic, Hebrew, Japanese and Cyrillic text all work.</li>
+        <li><b>Plain text out too.</b> The <code>script</code> command writes a numbered lettering script for a human letterer.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="examples" class="band" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title"><span class="cap">Five example comics</span></h2>
+      <p class="section-lede">All characters are invented. Each example is a Markdown file in the <a href="https://github.com/isatimur/comic-md/tree/main/examples">examples folder</a>.</p>
+      <div class="examples">
+        <article>
+          <a href="examples/office-cat-noir.html"><img src="shots/ex-office-cat.jpg" width="1684" height="1191" loading="lazy" alt="Two rows of four noir panels: a cat and a worker argue about a missing stapler"></a>
+          <h3>The Case of the Missing Stapler</h3>
+          <p>An office cat strip in noir. Four panels, two strips.</p>
+        </article>
+        <article>
+          <a href="examples/signal-lost-goldenage.html"><img src="shots/ex-signal-lost.jpg" width="1191" height="1684" loading="lazy" alt="A one-page science fiction story in the golden age theme with six panels"></a>
+          <h3>Signal Lost on Station Nine</h3>
+          <p>A science fiction one-pager in golden age style.</p>
+        </article>
+        <article>
+          <a href="examples/dumpling-day-pastel.html"><img src="shots/ex-dumpling-day.jpg" width="1191" height="1684" loading="lazy" alt="A cooking how-to comic page in pastel colours: a chef and a kid make dumplings step by step"></a>
+          <h3>Dumpling Day</h3>
+          <p>A cooking how-to with a cover, in indie pastel.</p>
+        </article>
+        <article>
+          <a href="examples/last-train-manga.html"><img src="shots/ex-last-train.jpg" width="1191" height="1684" loading="lazy" alt="A manga page that reads right to left: a night station, speed lines and a boy running"></a>
+          <h3>The Last Train Home</h3>
+          <p>A manga page that reads right to left.</p>
+        </article>
+        <article>
+          <a href="examples/safe-crossing-cartoon.html"><img src="shots/ex-safe-crossing.jpg" width="1191" height="1684" loading="lazy" alt="A school safety comic in the bold cartoon theme: stop, look and listen at a crossing"></a>
+          <h3>Zoe and Max Cross Safely</h3>
+          <p>A school safety comic in the kids' cartoon theme.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title"><span class="cap">Install</span></h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/comic-md
+/plugin install comic-md@comic-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/comic-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/comic-md render story.md --theme noir --out story.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. PDF export needs Playwright; without it, print from the browser.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark"><span class="wm-balloon" aria-hidden="true"></span>comic-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/comic-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

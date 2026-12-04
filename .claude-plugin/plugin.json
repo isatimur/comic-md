@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "comic-md",
+  "displayName": "Comic MD",
+  "version": "0.1.0",
+  "description": "Write a comic script in Markdown and get lettered pages with panels and balloons. Five themes, a lettering script export, one print-ready HTML file. Install: /plugin marketplace add isatimur/comic-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/comic-md/",
+  "repository": "https://github.com/isatimur/comic-md",
+  "license": "MIT",
+  "keywords": ["comics", "markdown", "lettering", "agent-skill", "claude-code", "claude-skill"]
+}
