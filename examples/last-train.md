@@ -22,7 +22,7 @@ Aoi (left, thought): The last train. I can still make it.
 ### Panel 3
 Scene: street (night)
 Ren (right, shout): Aoi! Wait up!
-SFX: DASH
+SFX: ダッ
 
 ### Panel 4 [tall]
 Scene: plain (night)
@@ -38,7 +38,7 @@ Ren (left): It is a ticket for tomorrow's festival.
 ### Panel 1
 Scene: plain (night)
 Aoi (thought): He ran the whole way.
-SFX: ドキ
+SFX: ドキドキ
 
 ### Panel 2 [wide]
 Scene: crosswalk (night)
@@ -48,9 +48,9 @@ Ren (right, shout): Promise?
 ### Panel 3
 Scene: sky (night)
 Art: The train pulls out. Two small figures wave.
-SFX: ガタン ゴトン
+SFX: ガタンゴトン
 
 ### Panel 4
 Scene: city (night)
-Caption: 終電、間に合った。
+Caption: 終電に間に合った。
 Aoi (whisper): Thank you.
