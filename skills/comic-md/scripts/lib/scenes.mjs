@@ -79,12 +79,28 @@ function windowsGrid(x, y, w, h, cols, rows, fill, lit, r, litChance = 0.3) {
 const BUILDERS = {
   plain(w, h, p) {
     const u = Math.min(w, h);
-    return rect(0, 0, w, h, p.sky) + circ(w * 0.7, h * 0.4, u * 0.3, p.sky2) + poly([[0, h * 0.78], [w, h * 0.62], [w, h], [0, h]], p.floor) + circ(w * 0.7, h * 0.4, u * 0.1, p.light);
+    const r = rng(11);
+    let s = rect(0, 0, w, h, p.sky) + rect(0, h * 0.3, w, h * 0.5, p.sky2, 'opacity="0.55"') + circ(w * 0.7, h * 0.4, u * 0.3, p.sky2) + circ(w * 0.7, h * 0.4, u * 0.2, p.light, 'opacity="0.35"') + circ(w * 0.7, h * 0.4, u * 0.1, p.light);
+    for (let i = 0; i < 14; i++) s += circ(r() * w, r() * h * 0.55, u * (0.006 + r() * 0.008), p.light, 'opacity="0.7"');
+    s += `<path d="M0 ${R(h * 0.7)}Q${R(w * 0.3)} ${R(h * 0.58)} ${R(w * 0.6)} ${R(h * 0.68)}T${R(w)} ${R(h * 0.62)}L${R(w)} ${R(h)}L0 ${R(h)}z" fill="${p.wall2}"/>`;
+    s += poly([[0, h * 0.78], [w, h * 0.62], [w, h], [0, h]], p.floor);
+    for (let i = 0; i < 9; i++) {
+      const x = r() * w;
+      const y = h * (0.8 + r() * 0.18);
+      s += line(x, y, x - u * 0.02, y - u * 0.05, p.floor2, u * 0.008) + line(x, y, x + u * 0.005, y - u * 0.06, p.floor2, u * 0.008) + line(x, y, x + u * 0.025, y - u * 0.045, p.floor2, u * 0.008);
+    }
+    return s;
   },
   sky(w, h, p) {
     const u = Math.min(w, h);
     const cloud = (x, y, s) => circ(x, y, s, p.light) + circ(x + s * 1.1, y + s * 0.2, s * 0.8, p.light) + circ(x - s * 1.0, y + s * 0.25, s * 0.7, p.light) + rect(x - s * 1.6, y + s * 0.45, s * 3.4, s * 0.6, p.light);
-    return rect(0, 0, w, h, p.sky) + rect(0, h * 0.55, w, h * 0.45, p.sky2) + circ(w * 0.22, h * 0.25, u * 0.16, p.accent) + cloud(w * 0.62, h * 0.3, u * 0.12) + cloud(w * 0.3, h * 0.58, u * 0.09) + cloud(w * 0.85, h * 0.7, u * 0.1);
+    const bird = (x, y, s) => `<path d="M${R(x - s)} ${R(y)}Q${R(x - s * 0.5)} ${R(y - s * 0.7)} ${R(x)} ${R(y)}Q${R(x + s * 0.5)} ${R(y - s * 0.7)} ${R(x + s)} ${R(y)}" fill="none" stroke="${p.dark}" stroke-width="${R(u * 0.008)}" stroke-linecap="round"/>`;
+    let s = rect(0, 0, w, h, p.sky) + rect(0, h * 0.28, w, h * 0.27, p.sky2, 'opacity="0.35"') + rect(0, h * 0.55, w, h * 0.45, p.sky2);
+    s += circ(w * 0.22, h * 0.25, u * 0.24, p.accent, 'opacity="0.18"') + circ(w * 0.22, h * 0.25, u * 0.16, p.accent);
+    s += rect(w * 0.45, h * 0.12, w * 0.5, u * 0.014, p.light, 'opacity="0.5"') + rect(w * 0.6, h * 0.155, w * 0.35, u * 0.01, p.light, 'opacity="0.4"') + rect(0, h * 0.44, w * 0.4, u * 0.012, p.light, 'opacity="0.45"');
+    s += cloud(w * 0.62, h * 0.3, u * 0.12) + cloud(w * 0.2, h * 0.5, u * 0.07) + cloud(w * 0.3, h * 0.62, u * 0.09) + cloud(w * 0.85, h * 0.72, u * 0.1) + cloud(w * 0.5, h * 0.9, u * 0.12);
+    s += bird(w * 0.52, h * 0.46, u * 0.04) + bird(w * 0.62, h * 0.5, u * 0.03) + bird(w * 0.46, h * 0.53, u * 0.025);
+    return s;
   },
   office(w, h, p) {
     const u = Math.min(w, h);
@@ -206,12 +222,10 @@ const BUILDERS = {
     for (let i = 0; i < 4; i++) {
       const t0 = i / 4 + 0.02;
       const t1 = (i + 1) / 4 - 0.04;
-      const L = (t) => [t * (vx - bw), t * (vy - bh) + (1 - t) * 0];
       const x0 = t0 * (vx - bw);
       const x1 = t1 * (vx - bw);
       const top = (x) => (x / (vx - bw)) * (vy - bh) + 0;
       const bot = (x) => h - (x / (vx - bw)) * (h - (vy + bh));
-      void L;
       s += poly([[x0, top(x0) + (bot(x0) - top(x0)) * 0.12], [x1, top(x1) + (bot(x1) - top(x1)) * 0.12], [x1, bot(x1) - (bot(x1) - top(x1)) * 0.08], [x0, bot(x0) - (bot(x0) - top(x0)) * 0.08]], p.accent, `stroke="${p.dark}" stroke-width="${R(u * 0.006)}"`);
       const rx0 = w - x0;
       const rx1 = w - x1;
@@ -245,6 +259,15 @@ const BUILDERS = {
     };
     s += layer(h * 0.62, h * 0.4, p.wall2) + layer(h * 0.74, h * 0.46, p.wall) + rect(0, h * 0.8, w, h * 0.2, p.floor);
     s += poly([[w * 0.42, h * 0.8], [w * 0.58, h * 0.8], [w * 0.78, h], [w * 0.22, h]], p.floor2);
+    for (let i = 0; i < 3; i++) s += poly([[w * (0.12 + i * 0.2), 0], [w * (0.16 + i * 0.2), 0], [w * (0.3 + i * 0.2), h * 0.8], [w * (0.18 + i * 0.2), h * 0.8]], p.light, 'opacity="0.13"');
+    for (const [tx, tw] of [[0.03, 0.045], [0.92, 0.055]]) {
+      s += rect(w * tx, 0, w * tw, h, p.dark) + rect(w * tx, 0, w * tw * 0.3, h, p.wall, 'opacity="0.35"');
+    }
+    for (let i = 0; i < 16; i++) {
+      const x = r() * w;
+      const y = h * (0.82 + r() * 0.16);
+      s += ell(x, y, u * (0.012 + r() * 0.012), u * 0.006, p.accent, 'opacity="0.8"') + line(x, y, x, y + u * 0.012, p.dark, u * 0.004);
+    }
     return s;
   },
   sea(w, h, p) {
@@ -256,6 +279,12 @@ const BUILDERS = {
       for (let x = 0; x < w; x += u * 0.16) d += `q${R(u * 0.04)} ${R(-u * 0.04)} ${R(u * 0.08)} 0t${R(u * 0.08)} 0`;
       s += `<path d="${d}" fill="none" stroke="${p.light}" stroke-width="${R(u * 0.008)}" opacity="${R(0.35 + j * 0.1)}"/>`;
     }
+    s += `<path d="M0 ${R(h * 0.55)}Q${R(w * 0.12)} ${R(h * 0.47)} ${R(w * 0.3)} ${R(h * 0.55)}z" fill="${p.wall2}"/>` + `<path d="M${R(w * 0.86)} ${R(h * 0.55)}Q${R(w * 0.95)} ${R(h * 0.49)} ${R(w)} ${R(h * 0.5)}L${R(w)} ${R(h * 0.55)}z" fill="${p.wall2}"/>`;
+    s += rect(w * 0.18, h * 0.55, w * 0.24, u * 0.012, p.light, 'opacity="0.6"') + rect(w * 0.22, h * 0.575, w * 0.16, u * 0.01, p.light, 'opacity="0.5"') + rect(w * 0.2, h * 0.6, w * 0.12, u * 0.008, p.light, 'opacity="0.4"');
+    for (const [gx, gy] of [[0.15, 0.2], [0.24, 0.13], [0.4, 0.26]]) {
+      s += `<path d="M${R(w * gx - u * 0.03)} ${R(h * gy)}Q${R(w * gx - u * 0.015)} ${R(h * gy - u * 0.025)} ${R(w * gx)} ${R(h * gy)}Q${R(w * gx + u * 0.015)} ${R(h * gy - u * 0.025)} ${R(w * gx + u * 0.03)} ${R(h * gy)}" fill="none" stroke="${p.dark}" stroke-width="${R(u * 0.008)}" stroke-linecap="round"/>`;
+    }
+    s += rect(0, h * 0.92, w, h * 0.08, p.sky, 'opacity="0.55"') + `<path d="M0 ${R(h * 0.94)}Q${R(w * 0.25)} ${R(h * 0.9)} ${R(w * 0.5)} ${R(h * 0.94)}T${R(w)} ${R(h * 0.94)}L${R(w)} ${R(h)}L0 ${R(h)}z" fill="${p.sky}" opacity="0.8"/>`;
     s += poly([[w * 0.62, h * 0.57], [w * 0.62, h * 0.32], [w * 0.8, h * 0.57]], p.light) + poly([[w * 0.6, h * 0.57], [w * 0.6, h * 0.4], [w * 0.52, h * 0.57]], p.accent) + poly([[w * 0.5, h * 0.575], [w * 0.84, h * 0.575], [w * 0.78, h * 0.63], [w * 0.56, h * 0.63]], p.dark);
     return s;
   },
@@ -264,7 +293,7 @@ const BUILDERS = {
 /** The scene as SVG, in the palette. `time: 'night'` darkens it. */
 export function drawScene(name, w, h, pal, { time } = {}) {
   const build = BUILDERS[name] || BUILDERS.plain;
-  const p = time === 'night' && name !== 'space' && name !== 'cockpit' && name !== 'city' ? nightPal(pal) : pal;
+  const p = time === 'night' && name !== 'space' && name !== 'cockpit' ? nightPal(pal) : pal;
   return build(w, h, p);
 }
 
