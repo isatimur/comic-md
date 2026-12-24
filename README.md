@@ -7,6 +7,10 @@
 
 Write a comic script in Markdown and get lettered pages with panels and balloons.
 
+![A 14-second demo: someone asks an agent for a one-page comic about an office cat who steals the stapler, the agent writes story.md, and the engine draws a six-panel cartoon page](site/demo/demo.gif)
+
+A real run, not a mock-up: one sentence in, the agent writes the script, the engine draws and letters the page. [Watch the MP4](site/demo/demo.mp4).
+
 ![A one-page sci-fi comic in the golden age theme: halftone dots, a red planet, a robot and an alien in speech balloons](site/shots/theme-goldenage.jpg)
 
 comic-md is an agent skill for Claude Code, Cursor, Codex and other coding agents, with a zero-dependency Node CLI. Website: https://isatimur.github.io/comic-md/
