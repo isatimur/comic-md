@@ -55,6 +55,24 @@ test('examples: all lettering is inside its panel and balloons do not overlap, i
   assert.ok(checked > 500, `checked ${checked} panels`);
 });
 
+test('a sound effect stays off the faces when the panel has free space', () => {
+  const items = [
+    { type: 'sfx', text: 'KA-CHUNK!' },
+    { type: 'say', speaker: 'Rosa', at: 'left', text: 'He works with me. He naps with you.' },
+    { type: 'say', speaker: 'Waffles', at: 'right', text: 'Deal. Good boy, Chompy!' },
+  ];
+  const size = { w: 190, h: 70 };
+  for (const id of THEME_IDS) {
+    const ctx = { theme: THEMES[id], k: 1, rtl: false, figures: true, cast: { Waffles: 'cat' }, speakerIndex: (n) => n.length, inline: (t) => t };
+    const { boxes, figures } = letterPanel({ items }, size, ctx);
+    const sfx = boxes.find((b) => b.kind === 'sfx');
+    for (const { name, x, headTop } of figures) {
+      const face = { x: x - 4, y: headTop, w: 8, h: (size.h - headTop) * 0.5 };
+      assert.ok(!overlap(sfx, face), `${id}: the sound effect covers ${name}`);
+    }
+  }
+});
+
 test('panels never sit outside the page', () => {
   for (const f of examples) {
     const { doc } = parseScript(fs.readFileSync(path.join(root, 'examples', f), 'utf8'));

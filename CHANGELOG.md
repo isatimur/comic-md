@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- Sound effects stay off the characters' faces. In a tight panel they take the spot that covers a face the least.
+
+### Changed
+
+- The skill tells the agent that the engine draws the cast and a scene, but no other objects, so stories fit the art.
+
 ## [0.1.0] - 2026-12-04
 
 First release.
