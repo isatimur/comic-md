@@ -134,6 +134,20 @@ function balloonShapes(b, theme) {
   return { outline, fill };
 }
 
+const FACE_WIDTH = 0.58;
+const FACE_SHARE_OF_VISIBLE = 0.6;
+
+function faceBox({ hx, headTop, fh }, panelHeight) {
+  const w = fh * FACE_WIDTH;
+  return { x: hx - w / 2, y: headTop, w, h: (panelHeight - headTop) * FACE_SHARE_OF_VISIBLE };
+}
+
+function coveredShare(face, box) {
+  const w = Math.min(face.x + face.w, box.x + box.w) - Math.max(face.x, box.x);
+  const h = Math.min(face.y + face.h, box.y + box.h) - Math.max(face.y, box.y);
+  return w > 0 && h > 0 ? (w * h) / (face.w * face.h) : 0;
+}
+
 /**
  * Letter one panel.
  * panel: { items, ... }; size: { w, h } in mm; ctx: { theme, k, rtl, figures (bool),
@@ -280,6 +294,7 @@ export function letterPanel(panel, size, ctx) {
       b.bend = (b.tip.x - b.cx) * (rtl ? -1 : 1) >= 0 ? 1 : -1;
     }
     // Sound effects go in the free space.
+    const faces = [...figs.values()].map((fig) => faceBox(fig, ph));
     let flip = 1;
     let tiny = false;
     for (const it of sfxItems) {
@@ -306,7 +321,7 @@ export function letterPanel(panel, size, ctx) {
       }
       if (S < fs * 0.9) tiny = true;
       const cols = it.at === 'left' ? [0.2] : it.at === 'right' ? [0.8] : it.at === 'center' ? [0.5] : rtl ? [0.25, 0.75, 0.5] : [0.75, 0.25, 0.5];
-      const rows = it.place === 'top' ? [0.12] : it.place === 'bottom' ? [0.88] : it.place === 'middle' ? [0.5] : [0.5, 0.18, 0.82, 0.34, 0.66];
+      const rows = it.place === 'top' ? [0.12] : it.place === 'bottom' ? [0.88] : it.place === 'middle' ? [0.5] : [0.5, 0.18, 0.82, 0.34, 0.66, 1];
       let best = null;
       for (const rr of rows) {
         for (const cc of cols) {
@@ -315,9 +330,10 @@ export function letterPanel(panel, size, ctx) {
           const cand = { x, y, w: bw, h: bh };
           const hits = boxes.filter((o) => overlaps(cand, o, gap * 0.5)).length;
           const area = boxes.reduce((s, o) => s + (overlaps(cand, o, 0) ? 1 : 0), 0);
-          const score = hits * 10 + area;
+          const faceCover = faces.reduce((sum, face) => sum + coveredShare(face, cand), 0);
+          const score = hits * 10 + area + faceCover * 4;
           if (!best || score < best.score) best = { ...cand, score };
-          if (!hits) break;
+          if (!score) break;
         }
         if (best && best.score === 0) break;
       }

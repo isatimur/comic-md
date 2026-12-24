@@ -28,6 +28,7 @@ If `${CLAUDE_SKILL_DIR}` is empty in your agent, use the folder that holds this 
 - **Original characters only.** Invent the cast. Do not imitate an existing comic, its characters or its logos.
 - **Keep the user's words.** If the user gave dialogue, letter it as given. Fix only spelling.
 - **Keep it short.** A balloon holds one or two short sentences. Split long speech across balloons or panels.
+- **Write for the art you have.** The engine draws the cast and one of 14 scenes, and no other objects. Carry the story with characters, talk and sound effects. When an object must be seen, give that panel an `Image:` file, or tell the user it will not appear. Do not edit the rendered HTML to add art.
 - **Keep the user's files.** Do not overwrite their scripts or art.
 - Write in the user's language. Set `lang` so Arabic and Hebrew text reads right to left.
 
