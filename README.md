@@ -7,7 +7,13 @@
 
 Write a comic script in Markdown and get lettered pages with panels and balloons.
 
-![A one-page sci-fi comic in the golden age theme: halftone dots, a red planet, a robot and an alien in speech balloons](site/shots/theme-goldenage.jpg)
+![A sentence asks an agent for a comic about an office cat who becomes the boss; the agent writes story.md, and a lettered six-panel comic page appears](docs/demo.gif)
+
+One sentence in, one comic page out. The video shows a real run, sped up.
+
+```bash
+npx skills add isatimur/comic-md
+```
 
 comic-md is an agent skill for Claude Code, Cursor, Codex and other coding agents, with a zero-dependency Node CLI. Website: https://isatimur.github.io/comic-md/
 
@@ -63,6 +69,8 @@ Scene: office (night)
 Dana (left): Has anyone seen my stapler?
 Biscuit (right, thought): It was a good stapler.
 ```
+
+If comic-md saves you an evening, a star helps other people find it.
 
 ## Themes
 

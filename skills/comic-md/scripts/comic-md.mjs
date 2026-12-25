@@ -15,7 +15,7 @@ import { SCENES } from './lib/scenes.mjs';
 import { PAPERS, PAPER_IDS, DEFAULT_PAPER } from './lib/papers.mjs';
 import { THEMES, THEME_IDS, DEFAULT_THEME } from './themes/index.mjs';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 const HELP = `comic-md ${VERSION}: a comic script in Markdown to lettered pages
 

@@ -1,6 +1,6 @@
 {
   "name": "comic-md",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Write a comic script in Markdown and get lettered pages with panels and balloons. Agent skill and zero-dependency Node CLI.",
   "type": "module",
   "bin": {
