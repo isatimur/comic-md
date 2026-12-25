@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-25
+
+### Documentation
+
+- The README opens with a video of a real run: one sentence, the script the agent writes, and the result.
+
 ### Fixed
 
 - Sound effects stay off the characters' faces. In a tight panel they take the spot that covers a face the least.

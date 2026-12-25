@@ -4,7 +4,7 @@ description: Turn a story idea into lettered comic pages. Write a Markdown comic
 license: MIT
 metadata:
   author: isatimur
-  version: "0.1.0"
+  version: "0.1.1"
   homepage: https://isatimur.github.io/comic-md/
   repository: https://github.com/isatimur/comic-md
 ---
